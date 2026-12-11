@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytic vs Holistic Learning</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <a class="back" href="../../index.html#work">← work</a>
+  <main>
+    <h1>Analytic vs Holistic Learning</h1>
+    <p class="lede">Research Assistant (2023). Supervision: <a href="https://charleywu.github.io/" target="_blank" rel="noopener">Prof Charley Wu</a>, <a href="https://ryu.sg/" target="_blank" rel="noopener">Prof Ryutaro Uchiyama</a>. Collaborators: <a href="https://heb.fas.harvard.edu/culture-cognition-and-coevolution-lab" target="_blank" rel="noopener">Dr Tian Chen Zeng</a>.</p>
+    <p class="lede">Do people who think holistically learn categories differently from people who think analytically? Participants first complete the Analysis–Holism Scale, a 24-item questionnaire covering causality, attitude toward contradictions, perception of change and locus of attention. They then learn to sort flowers into two categories.</p>
+    <p class="lede">Each flower varies on five features: petals, layers, stem curve, leaves and bud density. Category A flowers are drawn around low feature values and category B flowers around high ones.</p>
+
+    <section aria-label="Images from the task">
+      <div class="gal-wrap">
+        <div class="gallery">
+      <figure><img src="images/flower-a1.png" alt="Category A example" loading="lazy"><figcaption>Category A example</figcaption></figure>
+      <figure><img src="images/flower-a2.png" alt="Category A example" loading="lazy"><figcaption>Category A example</figcaption></figure>
+      <figure><img src="images/flower-b1.png" alt="Category B example" loading="lazy"><figcaption>Category B example</figcaption></figure>
+      <figure><img src="images/flower-b2.png" alt="Category B example" loading="lazy"><figcaption>Category B example</figcaption></figure>
+        </div>
+        <div class="gal-nav"><button data-dir="-1" aria-label="Previous image">←</button><button data-dir="1" aria-label="Next image">→</button></div>
+      </div>
+    </section>
+
+    <!-- ============ TASK DEMO ============
+         The p5.js sketch lives in demo.js (global mode). It draws into #demo,
+         writes messages to #msg and puts buttons into #ctrl. -->
+    <section aria-labelledby="demo-h">
+      <h2 id="demo-h">Try the task</h2>
+      <p class="lede">You&#x27;ll see eight labelled flowers, then sort eight new ones into category A or B. Open “Explore the five features” to move each feature yourself.</p>
+      <div class="task">
+        <div id="demo" class="stage"></div>
+        <p id="msg" class="msg" aria-live="polite"></p>
+        <div id="ctrl" class="ctrl"></div>
+        <details id="explore"><summary>Explore the five features</summary>
+      <div class="sl"><label for="petalSlider">Petals</label><input type="range" id="petalSlider" min="1" max="5" step="1" value="1"><output></output></div>
+      <div class="sl"><label for="layerSlider">Layers</label><input type="range" id="layerSlider" min="1" max="5" step="1" value="1"><output></output></div>
+      <div class="sl"><label for="curveSlider">Stem curve</label><input type="range" id="curveSlider" min="1" max="5" step="1" value="3"><output></output></div>
+      <div class="sl"><label for="leafSlider">Leaves</label><input type="range" id="leafSlider" min="1" max="5" step="1" value="3"><output></output></div>
+      <div class="sl"><label for="dotSlider">Bud density</label><input type="range" id="dotSlider" min="1" max="5" step="1" value="3"><output></output></div>
+    </details>
+      </div>
+    </section>
+
+    <section class="more" aria-label="More work">
+    <a href="../psychosis/index.html">Abnormal Social Inference in Psychosis</a>
+    <a href="../social-learning/index.html">Adaptive Use of Social Learning Mechanisms</a>
+    <a href="../vicarious-experience/index.html">Vicarious Experience in Metacognition</a>
+    <a href="../secret-santa/index.html">Secret Santa Randomiser</a>
+    </section>
+  </main>
+  <script src="../../js/bgsnow.js"></script>
+  <script src="../../js/fish.js"></script>
+  <script src="../../js/gallery.js"></script>
+  <script src="../../js/p5.min.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

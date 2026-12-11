@@ -1,0 +1,61 @@
+/* Card task styles for the social learning page (demo + gallery mock-ups).
+   Cards are white with a thin black border, as in the study. */
+.sls{width:100%;max-width:560px;display:grid;gap:10px;justify-items:center}
+.sls-bar{position:relative;width:100%;height:16px;border:2px solid #fff;border-radius:5px;overflow:hidden;background:#111}
+.sls-fill{height:100%;width:0;background:#2f6bff;transition:width .3s}
+.sls-label{justify-self:start;font-size:14px;color:var(--dim)}
+.sls-row{display:flex;gap:3%;justify-content:center;width:100%}
+.sls-card{flex:0 1 28%;aspect-ratio:2.25/3;background:#fff;border:1px solid #000;border-radius:3px;
+  display:grid;place-items:center;padding:6%;color:#111;font:500 14px var(--font);text-align:center}
+button.sls-card{transition:box-shadow .12s}
+.sls-card img{width:100%;height:100%;object-fit:contain;display:block}
+.sls-card.expert{box-shadow:0 0 0 3px #e3342f}
+.sls-card.sel{box-shadow:0 0 0 3px #2f6bff}
+.sls-card.best{box-shadow:0 0 0 3px #3ccf7a}
+.sls-card.wrong{box-shadow:0 0 0 3px #ff8e8e}
+.sls-card .fallback{overflow-wrap:normal;word-break:normal;hyphens:none;text-align:center;padding:0 4px}
+.sls-rank .sls-card .fallback{font-size:11px}
+.sls-text{margin:2px 0;text-align:center;min-height:1.6em}
+.sls-keys{display:flex;gap:8px;justify-content:center;align-items:center;font-size:14px;color:var(--dim)}
+.sls-keys kbd{border:1px solid var(--faint);border-radius:4px;padding:2px 8px;font:14px var(--font);color:var(--ink)}
+
+/* ranking rows (block end, gallery, "show ranking") */
+.sls-rank{display:flex;gap:2%;justify-content:center;width:100%}
+.sls-rank .sls-card{flex:0 1 17%;padding:4%;font-size:12px}
+.sls-rank.ten .sls-card{flex:0 1 9%;font-size:10px}
+.sls-arrow{width:80%;max-width:420px;display:block;margin:6px auto 0}
+.sls-arrow-fb{white-space:nowrap;gap:8px;width:80%;max-width:420px;margin:6px auto 0;display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--dim);gap:8px}
+.sls-arrow-fb::before{content:"";order:1;flex:1;height:2px;background:currentColor}
+.sls-arrow-fb .lo{order:0}.sls-arrow-fb .hi{order:2}
+
+/* reversal marking bar at the end of a block */
+.sls-markbar{position:relative;width:100%;max-width:500px;height:30px;background:#2f6bff;border:2px solid #fff;border-radius:5px;cursor:pointer}
+.sls-marker{position:absolute;top:0;width:2px;height:100%;background:#e3342f}
+.sls-truth{position:absolute;top:-6px;width:2px;height:calc(100% + 12px);background:#fff}
+.sls-legend{font-size:13px;color:var(--dim);text-align:center}
+.sls-legend i{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:-1px}
+
+/* gallery mock-ups built from the task images */
+.gallery .shot{display:grid;align-content:center;gap:10px;width:100%;aspect-ratio:16/10;background:#e9e9e9;border:1px solid var(--faint);
+  border-radius:6px;padding:5% 7%;color:#111}
+.gallery .shot .sls-label{color:#444;font-size:12px}
+.gallery .shot .sls-row .sls-card{flex-basis:20%}
+.gallery .shot .sls-arrow-fb{color:#444}
+.gallery .shot .sls-markbar{border-color:#000;cursor:default}
+.gallery .shot .sls-truth{background:#000}
+
+/* arrow wrapper on the block-end screen spans the row */
+.sls > div:has(> .sls-arrow), .sls > div:has(> .sls-arrow-fb){width:100%}
+.sls-rank.ten .sls-card .fallback{font-size:9px;padding:0 2px}
+
+/* full figures (e.g. introFig) in the wide gallery: show the whole image, don't crop */
+.gallery.wide figure > img{object-fit:contain;background:#fff}
+
+/* images inside the mock-ups are not gallery photos: undo the general gallery image styles */
+.gallery.wide .shot img{aspect-ratio:auto;border:0;border-radius:0;background:none;object-fit:contain}
+.gallery.wide .shot .sls-card img{width:100%;height:100%}
+.gallery.wide .shot img.sls-arrow{width:80%;max-width:420px;height:auto;margin:6px auto 0}
+
+/* the value arrow image is black: make it white on the dark demo background */
+.sls .sls-arrow{filter:invert(1)}

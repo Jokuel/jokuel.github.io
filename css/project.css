@@ -1,0 +1,64 @@
+/* Project page layout (shared by all four project pages) */
+main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:clamp(96px,16vh,150px) max(5vw,18px) 80px}
+h1{font:400 clamp(28px,4vw,44px)/1.3 var(--font);letter-spacing:.02em;margin:0 0 20px;text-wrap:balance;max-width:16ch}
+.lede{font-size:16px;line-height:1.8;max-width:62ch;color:var(--ink);margin:0 0 12px}
+.lede+.lede{color:var(--dim)}
+h2{font:400 clamp(20px,2.2vw,26px)/1.3 var(--font);letter-spacing:.03em;margin:0 0 14px}
+section{margin-top:clamp(48px,8vh,84px)}
+
+/* gallery: native horizontal scroller with snap */
+.gal-wrap{position:relative}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+.gallery figure{flex:0 0 min(72%,320px);scroll-snap-align:start;margin:0}
+.gallery img,.gallery .ph{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#0b0c0e;border:1px solid var(--faint);border-radius:6px}
+.gallery .ph{display:grid;place-items:center;color:var(--dim);font:400 14px/1.6 var(--font);text-align:center;padding:20px;border-style:dashed}
+.gallery figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+.gal-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.gal-nav button,.btn{background:none;border:1px solid var(--faint);color:var(--ink);border-radius:999px;
+  min-width:44px;min-height:44px;padding:0 18px;font:16px var(--font);cursor:pointer;transition:border-color .2s,background .2s}
+.gal-nav button:hover,.btn:hover{border-color:var(--ink)}
+.btn.big{font:400 22px var(--font);min-width:84px}
+.btn:disabled{opacity:.35;cursor:default;border-color:var(--faint)}
+.btn.good{border-color:#8fe3b0;color:#8fe3b0}.btn.bad{border-color:#ff8e8e;color:#ff8e8e}
+
+/* demo area */
+.task{display:grid;justify-items:center;gap:14px;padding:clamp(18px,3vw,32px);border:1px solid var(--faint);border-radius:10px;background:rgba(10,11,13,.75)}
+.stage{width:100%;display:grid;place-items:center}
+.stage canvas{max-width:100%;height:auto!important;border-radius:6px}
+.msg{min-height:3.2em;margin:0;text-align:center;max-width:52ch}
+.ctrl{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;min-height:48px}
+details{width:100%;max-width:520px;border-top:1px solid var(--faint);padding-top:12px}
+summary{cursor:pointer;color:var(--dim);text-align:center;list-style-position:inside}
+.sl{display:grid;grid-template-columns:8.5em minmax(0,1fr) 1.5em;align-items:center;gap:10px;margin:10px 0;font-size:15px}
+.sl input{width:100%;accent-color:#cfe6ff}
+.note{font-size:13px;color:var(--dim);margin-top:10px}
+
+.more{display:flex;flex-wrap:wrap;gap:8px 28px;border-top:1px solid var(--faint);padding-top:24px}
+.more a{font:400 15px/1.5 var(--font);letter-spacing:.03em;color:var(--dim);text-decoration:none;padding:6px 0}
+.more a:hover{color:var(--ink)}
+
+/* wide screenshots in the gallery */
+.gallery.wide figure{flex-basis:min(86%,560px)}
+.gallery.wide img{aspect-ratio:16/10;object-fit:cover}
+
+/* form fields used by demos */
+.field{background:#0b0c0e;color:var(--ink);border:1px solid var(--faint);border-radius:6px;padding:10px 12px;font:16px var(--font);min-height:44px}
+.field:focus{border-color:var(--ink);outline:none}
+.field.small{width:6.5em}
+textarea.field{width:100%;resize:vertical;line-height:1.5}
+.swatch{width:48px;height:44px;border:1px solid var(--faint);border-radius:6px;background:none;padding:2px;cursor:pointer}
+.ctrl{align-items:center}
+.sl.rate{width:min(460px,100%);grid-template-columns:9em minmax(0,1fr) 2em}
+.santa{width:100%;max-width:560px;display:grid;gap:16px;border-top:1px solid var(--faint);padding-top:16px}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--dim)}
+.fld.inline{display:flex;align-items:center;gap:10px;flex:1 1 auto}
+.fld.inline .field{flex:1 1 auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codes{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:4px 16px;font-size:14px}
+.task:has(.santa) .ctrl:empty{display:none}
+.task:has(.santa) .msg:empty{min-height:0;margin:0}
+
+/* a single large figure (no gallery) */
+.fig{margin:28px 0 0;max-width:900px}
+.fig img{display:block;width:100%;height:auto;border-radius:6px}
+.fig figcaption{font-size:13px;color:var(--dim);margin-top:8px;max-width:62ch}

@@ -1,0 +1,18 @@
+/* ---------------------------------------------------------------------
+   FONT LOADING: the only place to change it.
+   Every page uses the stack in --font (css/site.css). Shin Go is a
+   commercial Morisawa font, so it has to come from a licensed web font
+   service. Choose ONE of the options below and paste its line where shown.
+
+   A) Adobe Fonts (needs an Adobe account / Creative Cloud):
+      fonts.adobe.com → add the font to a Web Project → copy the
+      "CSS link" URL and paste it as:
+        @import url("https://use.typekit.net/XXXXXXX.css");
+      Add your GitHub Pages domain (yourname.github.io) to the project.
+   B) Morisawa's own web font service: paste the CSS @import URL it gives you.
+
+   Until a line is added, visitors who have Shin Go installed see it, and
+   everyone else gets the fallback fonts listed in --font.
+   --------------------------------------------------------------------- */
+
+/* @import url("https://use.typekit.net/XXXXXXX.css"); */

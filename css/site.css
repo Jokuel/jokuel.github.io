@@ -1,0 +1,31 @@
+@charset "UTF-8";
+/* Shared styles for every page.
+   VOICE: quiet, nocturnal, precise. IDEA: a winter night sky you can gather.
+   PICTURE: the snow itself. COLOUR: black, white, one cold blue-white glow.
+   TYPE: A-OTF Shin Go throughout (loaded in css/fonts.css). */
+:root{
+  --bg:#000; --ink:#f4f6f8; --dim:rgba(244,246,248,.62); --faint:rgba(244,246,248,.18);
+  --glow:#cfe6ff;
+  --font:"a-otf-shin-go-pr6n","A-OTF Shin Go Pr6N","A-OTF 新ゴ Pr6N","Shin Go Pr6N","a-otf-ud-shin-go-pr6n",
+         "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;
+     opacity:0;animation:fadein .7s ease .05s forwards}
+body.leaving{animation:none;opacity:0;transition:opacity .45s ease}
+@keyframes fadein{to{opacity:1}}
+a{color:inherit}
+:focus-visible{outline:1px solid var(--glow);outline-offset:4px}
+.back{position:absolute;top:clamp(14px,3vw,28px);left:clamp(14px,3vw,32px);z-index:5;
+      font:400 15px/1 var(--font);letter-spacing:.04em;color:var(--dim);text-decoration:none;padding:10px 4px;
+      transition:color .2s}
+.back:hover{color:var(--ink)}
+#bgsnow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}body{opacity:1}}
+
+/* Rounded triangle cursor everywhere except text boxes; the click point is the tip */
+html, html *:not(input[type="text"]):not(input[type="number"]):not(textarea) {
+  cursor: url("cursor.svg") 3 3, url("cursor.png") 3 3, auto !important;
+}

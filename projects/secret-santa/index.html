@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa Randomiser</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/project.css">
+</head>
+<body>
+  <a class="back" href="../../index.html#work">← work</a>
+  <main>
+    <!-- ============ TITLE + SHORT DESCRIPTION ============ -->
+    <h1>Secret Santa Randomiser</h1>
+    <p class="lede">A small web app I made for my lab&#x27;s Secret Santa. Everyone gets a festive codename from the organiser, types it in, and finds out whose Secret Santa they are, so the draw stays secret.</p>
+    <p class="lede">The draw uses a seeded shuffle, so the organiser can test it and then switch the seed for the real draw. This version arranges everyone in a single loop, so nobody can draw themselves.</p>
+
+    <!-- ============ IMAGES ============
+         Put image files in this project's images/ folder and list them here:
+         <figure><img src="images/your-file.png" alt="What it shows"><figcaption>Caption</figcaption></figure> -->
+    <section aria-label="Images from the task">
+      <div class="gal-wrap">
+        <div class="gallery wide">
+      <figure><img src="images/start.jpg" alt="The start screen" loading="lazy"><figcaption>The start screen</figcaption></figure>
+      <figure><img src="images/reveal.jpg" alt="The reveal" loading="lazy"><figcaption>The reveal</figcaption></figure>
+        </div>
+        <div class="gal-nav"><button data-dir="-1" aria-label="Previous image">←</button><button data-dir="1" aria-label="Next image">→</button></div>
+      </div>
+    </section>
+
+    <!-- ============ TASK DEMO ============
+         The p5.js sketch lives in demo.js (global mode). It draws into #demo,
+         writes messages to #msg and puts buttons into #ctrl. -->
+    <section aria-labelledby="demo-h">
+      <h2 id="demo-h">Try the task</h2>
+      <p class="lede">Edit the names, make the codenames, then type one of them to see the reveal. The names here are made up.</p>
+      <div class="task">
+        <div id="demo" class="stage"></div>
+        <p id="msg" class="msg" aria-live="polite"></p>
+        <div id="ctrl" class="ctrl"></div>
+        <div class="santa">
+          <label class="fld">Names, one per line or separated by commas
+            <textarea id="names" rows="3" class="field">Ada, Ben, Cleo, Dev, Emi, Finn, Gus, Hana</textarea></label>
+          <div class="row"><label class="fld inline">Seed <input id="seed" type="number" value="1" class="field small"></label>
+            <button id="gen" class="btn" type="button">Make codenames</button></div>
+          <div id="handout" hidden>
+            <p class="note">Hand these out privately:</p>
+            <ul id="codes" class="codes"></ul>
+            <details><summary>Organiser check: show the full draw</summary><ul id="all" class="codes"></ul></details>
+          </div>
+          <div class="row"><label class="fld inline">Your codename <input id="code" class="field" placeholder="e.g. SNOWMAN" autocomplete="off"></label>
+            <button id="reveal" class="btn" type="button">See your recipient</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" aria-label="More work">
+    <a href="../psychosis/index.html">Abnormal Social Inference in Psychosis</a>
+    <a href="../social-learning/index.html">Adaptive Use of Social Learning Mechanisms</a>
+    <a href="../analytic-holistic/index.html">Analytic vs Holistic Learning</a>
+    <a href="../vicarious-experience/index.html">Vicarious Experience in Metacognition</a>
+    </section>
+  </main>
+  <script src="../../js/bgsnow.js"></script>
+  <script src="../../js/fish.js"></script>
+  <script src="../../js/gallery.js"></script>
+  <script src="../../js/p5.min.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

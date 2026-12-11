@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Use of Social Learning Mechanisms</title>
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../css/project.css">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <a class="back" href="../../index.html#work">← work</a>
+  <main>
+    <h1>Adaptive Use of Social Learning Mechanisms</h1>
+    <p class="lede">Master's thesis (2023). Supervision: <a href="https://charleywu.github.io/" target="_blank" rel="noopener">Prof Charley Wu</a>. Collaborator: <a href="https://scholar.google.com/citations?user=FPxIg8QAAAAJ&amp;hl=de" target="_blank" rel="noopener">Dr Alexandra Witt</a>.</p>
+    <p class="lede">Humans can learn from others in several ways, from simply imitating their choices to inferring their goals (value inference) or their mental states (model-based inference), yet these social learning mechanisms have never been studied together. How do people decide when to copy an expert and when to rely on what they have learned themselves? This task tests whether people switch between these mechanisms adaptively, weighing how costly each one is to compute against how useful it is.</p>
+    <p class="lede">On each trial an expert picks one of three cards from a hidden value ranking. The participant then chooses from their own three cards: the expert&#x27;s pick plus two cards the expert never saw, so copying is not always the best choice. The expert knows the ranking but sometimes picks a favourite instead of the best card, and the ranking reverses twice in each block without warning. Early results show adaptive imitation alongside signs of value inference.</p>
+    
+    <section aria-label="Images from the task">
+      <div class="gal-wrap">
+        <div class="gallery wide">
+      <figure><img src="images/introFig.png" alt="Diagram comparing imitation, value inference and model-based inference by cost, flexibility and implementation" loading="lazy"><figcaption>Social learning mechanisms vary in their cost, but also in how flexibly what they learn generalises</figcaption></figure>
+      <figure><div class="shot"><div class="sls-rank"><div class="sls-card"><img class="sls-img" src="practiceStimuli/apricot.jpg" alt="apricot"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/porsche.jpg" alt="Porsche"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/alligator.jpg" alt="alligator"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/sand.jpg" alt="sand"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/partyhat.jpg" alt="party hat"></div></div><img class="sls-arrow" src="practiceStimuli/value_arrow.png" alt="Value increases from left to right"></div><figcaption>Cards have a hidden value ranking that has nothing to do with what they show</figcaption></figure>
+      <figure><div class="shot"><div class="sls-rank"><div class="sls-card"><img class="sls-img" src="practiceStimuli/apricot.jpg" alt="apricot"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/porsche.jpg" alt="Porsche"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/alligator.jpg" alt="alligator"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/sand.jpg" alt="sand"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/partyhat.jpg" alt="party hat"></div></div><img class="sls-arrow" data-inv="1" src="practiceStimuli/value_arrow_inv.png" alt="Value decreases from left to right"></div><figcaption>The ranking reverses: high-value cards become low-value, and vice versa</figcaption></figure>
+      <figure><div class="shot"><div class="sls-label">Expert</div><div class="sls-row"><div class="sls-card"><img class="sls-img" src="practiceStimuli/umbrella04.jpg" alt="umbrella"></div><div class="sls-card expert"><img class="sls-img" src="practiceStimuli/waterlily.jpg" alt="water lily"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/tomato01.jpg" alt="tomato"></div></div><div class="sls-label">You</div><div class="sls-row"><div class="sls-card"><img class="sls-img" src="practiceStimuli/yarn.jpg" alt="yarn"></div><div class="sls-card sel"><img class="sls-img" src="practiceStimuli/waterlily.jpg" alt="water lily"></div><div class="sls-card"><img class="sls-img" src="practiceStimuli/zucchini01.jpg" alt="zucchini"></div></div></div><figcaption>The expert&#x27;s pick (red) is always among your three cards (your choice in blue)</figcaption></figure>
+      <figure><div class="shot"><p class="sls-text" style="font-size:14px">Mark where you believe reversals occurred</p><div class="sls-markbar"><div class="sls-marker" style="left:58%"></div><div class="sls-marker" style="left:86%"></div><div class="sls-truth" style="left:64%"></div><div class="sls-truth" style="left:88%"></div></div></div><figcaption>At the end of a block, participants mark where they think the ranking reversed</figcaption></figure>
+        </div>
+        <div class="gal-nav"><button data-dir="-1" aria-label="Previous image">←</button><button data-dir="1" aria-label="Next image">→</button></div>
+      </div>
+    </section>
+
+    <!-- ============ TASK DEMO ============
+         The card task lives in demo.js (plain JavaScript, styles in demo.css).
+         Card images come from the practiceStimuli/ folder next to this file. -->
+    <section aria-labelledby="demo-h">
+      <h2 id="demo-h">Try the task</h2>
+      <p class="lede">One shortened block: watch which card the expert picks, then choose the best of your three cards. Click a card to select it and click again to confirm, or use the arrow keys and Space. At the end, mark where you think the ranking reversed. The pictures are the tutorial cards from the study.</p>
+      <div class="task">
+        <div id="demo" class="stage"></div>
+        <p id="msg" class="msg" aria-live="polite"></p>
+        <div id="ctrl" class="ctrl"></div>
+        <div class="ctrl"><label class="note"><input type="checkbox" id="showPoints"> Show points after each choice</label>
+        <label class="note"><input type="checkbox" id="showRanking"> Show the hidden ranking</label></div>
+        <p class="note">Task code by Alexandra Witt and Joel Vasama.</p>
+      </div>
+    </section>
+
+    <section class="more" aria-label="More work">
+    <a href="../psychosis/index.html">Abnormal Social Inference in Psychosis</a>
+    <a href="../analytic-holistic/index.html">Analytic vs Holistic Learning</a>
+    <a href="../vicarious-experience/index.html">Vicarious Experience in Metacognition</a>
+    <a href="../secret-santa/index.html">Secret Santa Randomiser</a>
+    </section>
+  </main>
+  <script src="../../js/bgsnow.js"></script>
+  <script src="../../js/fish.js"></script>
+  <script src="../../js/gallery.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>
